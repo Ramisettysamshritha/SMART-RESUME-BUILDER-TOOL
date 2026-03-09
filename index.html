@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html>
+
+<!-- CO1: HTML Document Structure -->
+
+<head>
+<title>SMART RESUME BUILDER TOOL</title>
+
+<style>
+
+/* CO2: CSS Styling, Layout, Animations */
+
+body{
+margin:0;
+font-family:Poppins, sans-serif;
+height:100vh;
+background:linear-gradient(270deg,#ff6ec4,#7873f5,#42e695,#f9d423);
+background-size:800% 800%;
+animation:bgMove 15s ease infinite;
+}
+
+@keyframes bgMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+#home{
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+color:white;
+}
+
+.glass{
+background:rgba(255,255,255,0.12);
+padding:45px;
+border-radius:25px;
+backdrop-filter:blur(15px);
+box-shadow:0 20px 60px rgba(0,0,0,0.4);
+}
+
+h1{
+font-size:48px;
+letter-spacing:2px;
+text-shadow:0 0 10px rgba(255,255,255,0.8),
+0 0 20px rgba(255,255,255,0.5);
+}
+
+select{
+padding:10px;
+border-radius:10px;
+border:none;
+}
+
+button{
+padding:12px 28px;
+border:none;
+border-radius:30px;
+background:linear-gradient(90deg,#ff9a9e,#fad0c4);
+cursor:pointer;
+font-weight:bold;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+#form{
+display:none;
+text-align:center;
+padding:40px;
+}
+
+input,textarea{
+width:60%;
+padding:10px;
+margin:8px;
+border-radius:10px;
+border:none;
+}
+
+/* STUDENT RESUME */
+
+#studentResume{
+display:none;
+width:900px;
+margin:auto;
+background:white;
+border-radius:20px;
+overflow:hidden;
+box-shadow:0 20px 60px rgba(0,0,0,0.4);
+}
+
+.studentHeader{
+background:#4f46e5;
+color:white;
+padding:30px;
+display:flex;
+align-items:center;
+}
+
+.profile{
+width:90px;
+height:90px;
+border-radius:50%;
+background:#ddd;
+margin-right:20px;
+}
+
+.studentContent{
+display:flex;
+}
+
+.studentLeft{
+width:30%;
+background:#f3f4f6;
+padding:20px;
+}
+
+.studentRight{
+width:70%;
+padding:20px;
+}
+
+/* EXPERIENCED RESUME */
+
+#expResume{
+display:none;
+width:950px;
+margin:auto;
+background:white;
+border-radius:20px;
+overflow:hidden;
+box-shadow:0 20px 50px rgba(0,0,0,0.3);
+}
+
+.expContainer{
+display:flex;
+}
+
+.expLeft{
+width:35%;
+background:#111827;
+color:white;
+padding:30px;
+}
+
+.expRight{
+width:65%;
+padding:30px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="home">
+
+<div class="glass">
+
+<h1>SMART RESUME BUILDER TOOL</h1>
+
+<p>Select your resume style</p>
+
+<select id="type">
+
+<option value="">Choose Resume</option>
+<option value="student">Student / Fresher</option>
+<option value="exp">Experienced</option>
+
+</select>
+
+<br><br>
+
+<button onclick="start()">Create Resume</button>
+
+</div>
+
+</div>
+
+<div id="form">
+
+<h2 style="color:white">Enter Your Details</h2>
+
+<input id="name" placeholder="Full Name"><br>
+<input id="title" placeholder="Professional Title"><br>
+
+<textarea id="contact" placeholder="Contact"></textarea><br>
+
+<textarea id="objective" placeholder="Objective / Profile"></textarea><br>
+
+<textarea id="skills" placeholder="Skills"></textarea><br>
+
+<textarea id="languages" placeholder="Languages"></textarea><br>
+
+<textarea id="education" placeholder="Education"></textarea><br>
+
+<textarea id="projects" placeholder="Projects"></textarea><br>
+
+<textarea id="experience" placeholder="Work Experience (Only for Experienced)"></textarea><br>
+
+<textarea id="certifications" placeholder="Certifications"></textarea><br>
+
+<button onclick="generate()">Generate Resume</button>
+
+</div>
+
+<!-- STUDENT RESUME -->
+
+<div id="studentResume">
+
+<div class="studentHeader">
+
+<div class="profile"></div>
+
+<div>
+
+<h1 id="s_name"></h1>
+<h3 id="s_title"></h3>
+
+</div>
+
+</div>
+
+<div class="studentContent">
+
+<div class="studentLeft">
+
+<h3>Contact</h3>
+<p id="s_contact"></p>
+
+<h3>Skills</h3>
+<p id="s_skills"></p>
+
+<h3>Languages</h3>
+<p id="s_languages"></p>
+
+</div>
+
+<div class="studentRight">
+
+<h3>Career Objective</h3>
+<p id="s_objective"></p>
+
+<h3>Education</h3>
+<p id="s_education"></p>
+
+<h3>Academic Projects</h3>
+<p id="s_projects"></p>
+
+<h3>Certifications</h3>
+<p id="s_certifications"></p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- EXPERIENCED RESUME -->
+
+<div id="expResume">
+
+<div class="expContainer">
+
+<div class="expLeft">
+
+<h2 id="e_name"></h2>
+<h4 id="e_title"></h4>
+
+<h3>Contact</h3>
+<p id="e_contact"></p>
+
+<h3>Skills</h3>
+<p id="e_skills"></p>
+
+<h3>Languages</h3>
+<p id="e_languages"></p>
+
+<h3>Education</h3>
+<p id="e_education"></p>
+
+</div>
+
+<div class="expRight">
+
+<h3>Profile Summary</h3>
+<p id="e_objective"></p>
+
+<h3>Work Experience</h3>
+<p id="e_experience"></p>
+
+<h3>Projects</h3>
+<p id="e_projects"></p>
+
+<h3>Certifications</h3>
+<p id="e_certifications"></p>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+/* CO3: JavaScript Programming */
+
+let selectedType=""
+
+function start(){
+
+selectedType=document.getElementById("type").value
+
+if(selectedType==""){
+alert("Please select resume type")
+return
+}
+
+document.getElementById("home").style.display="none"
+document.getElementById("form").style.display="block"
+
+}
+
+/* CO4: DOM Manipulation */
+
+function generate(){
+
+let name=document.getElementById("name").value
+let title=document.getElementById("title").value
+let contact=document.getElementById("contact").value
+let objective=document.getElementById("objective").value
+let skills=document.getElementById("skills").value
+let languages=document.getElementById("languages").value
+let education=document.getElementById("education").value
+let projects=document.getElementById("projects").value
+let experience=document.getElementById("experience").value
+let certifications=document.getElementById("certifications").value
+
+document.getElementById("form").style.display="none"
+
+/* CO5: Dynamic Resume Generation */
+
+if(selectedType=="student"){
+
+document.getElementById("studentResume").style.display="block"
+
+document.getElementById("s_name").innerText=name
+document.getElementById("s_title").innerText=title
+document.getElementById("s_contact").innerText=contact
+document.getElementById("s_objective").innerText=objective
+document.getElementById("s_skills").innerText=skills
+document.getElementById("s_languages").innerText=languages
+document.getElementById("s_education").innerText=education
+document.getElementById("s_projects").innerText=projects
+document.getElementById("s_certifications").innerText=certifications
+
+}
+
+else if(selectedType=="exp"){
+
+document.getElementById("expResume").style.display="block"
+
+document.getElementById("e_name").innerText=name
+document.getElementById("e_title").innerText=title
+document.getElementById("e_contact").innerText=contact
+document.getElementById("e_objective").innerText=objective
+document.getElementById("e_skills").innerText=skills
+document.getElementById("e_languages").innerText=languages
+document.getElementById("e_education").innerText=education
+document.getElementById("e_projects").innerText=projects
+document.getElementById("e_experience").innerText=experience
+document.getElementById("e_certifications").innerText=certifications
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
+```
